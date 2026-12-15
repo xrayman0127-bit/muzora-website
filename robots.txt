@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xrayman0127-bit.github.io/muzora-website/sitemap.xml
