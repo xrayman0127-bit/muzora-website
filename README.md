@@ -6,7 +6,7 @@ Official bilingual website for Muzora, a local offline music player for Android.
 - Dark and light themes
 - Responsive, mobile-first layout
 - Release download remains disabled until an official APK is published and verified
-- Privacy policy: https://xrayman0127-bit.github.io/muzora-privacy/
+- Privacy policy: https://xrayman0127-bit.github.io/muzora-website/privacy.html
 - Contact: muzoraapp@gmail.com
 
 ## Deployment
