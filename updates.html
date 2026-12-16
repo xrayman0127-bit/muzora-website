@@ -20,5 +20,31 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 <p class="notice">The official Muzora 1.1 release is now available from our website.</p>
 <h2>Current release: Muzora 1.1</h2><p>Version: 1.1 — Build code: 3 — Minimum requirement: Android 6.0 — File size: 10.17 MB.</p><p><a href="downloads/Muzora-1.1.apk" download>Download Muzora 1.1 (APK)</a></p><p>SHA-256 checksum:</p><p style="overflow-wrap:anywhere"><code>86df26e33a0cb7dc2bcb3807218fbc915f482dc34719531ee171cf315570a33c</code></p>
 <h2>Release notes</h2><ul><li>Official Muzora 1.1 release.</li><li>Local music player for audio files stored on Android devices.</li></ul><p>Release questions: <a href="mailto:muzoraapp@gmail.com">muzoraapp@gmail.com</a>.</p></section></article></main><footer><div class="wrap"><b>Muzora — Your Music. Your Space.</b><nav class="footlinks"><a href="privacy.html">Privacy / الخصوصية</a><a href="terms.html">Terms / الشروط</a><a href="cookies.html">Cookies / ملفات الارتباط</a><a href="updates.html">Updates / التحديثات</a><a href="support.html">Support / الدعم</a></nav><span>© 2026 Muzora. All rights reserved.</span></div></footer><script>
-(()=>{const b=document.body,lang=document.getElementById('lang'),theme=document.getElementById('theme');let l='ar';lang.addEventListener('click',()=>{l=l==='ar'?'en':'ar';b.dataset.language=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';lang.textContent=l==='ar'?'English':'العربية'});theme.addEventListener('click',()=>{document.documentElement.classList.toggle('light');theme.textContent=document.documentElement.classList.contains('light')?'الوضع الداكن':'الوضع الفاتح'});})();
+(()=> {
+ const body=document.body, root=document.documentElement;
+ const langButton=document.getElementById('lang'), themeButton=document.getElementById('theme');
+ let language='ar', savedTheme=null;
+ try { language=localStorage.getItem('muzora-language')==='en'?'en':'ar'; savedTheme=localStorage.getItem('muzora-theme'); } catch (_) {}
+ const applyLanguage=value=>{
+   language=value; body.dataset.language=value; root.lang=value; root.dir=value==='ar'?'rtl':'ltr';
+   if(langButton) langButton.textContent=value==='ar'?'English':'العربية';
+ };
+ const applyTheme=value=>{
+   root.classList.toggle('light',value==='light');
+   if(themeButton) themeButton.textContent=value==='light'?(language==='ar'?'الوضع الداكن':'Dark mode'):(language==='ar'?'الوضع الفاتح':'Light mode');
+   const meta=document.querySelector('meta[name="theme-color"]');
+   if(meta) meta.content=value==='light'?'#f7f8fc':'#0b0d12';
+ };
+ applyLanguage(language);
+ applyTheme(savedTheme==='light'?'light':'dark');
+ langButton?.addEventListener('click',()=>{
+   const next=language==='ar'?'en':'ar'; applyLanguage(next);
+   try { localStorage.setItem('muzora-language',next); } catch (_) {}
+   applyTheme(root.classList.contains('light')?'light':'dark');
+ });
+ themeButton?.addEventListener('click',()=>{
+   const next=root.classList.contains('light')?'dark':'light'; applyTheme(next);
+   try { localStorage.setItem('muzora-theme',next); } catch (_) {}
+ });
+})();
 </script></body></html>
