@@ -120,6 +120,6 @@ const initialTheme=safeGet('muzora-theme')||(matchMedia('(prefers-color-scheme: 
 document.getElementById('menuBtn').addEventListener('click',()=>{const m=document.getElementById('mobileMenu'),open=m.classList.toggle('hidden')===false;document.getElementById('menuBtn').setAttribute('aria-expanded',String(open))});
 document.querySelectorAll('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('mobileMenu').classList.add('hidden');document.getElementById('menuBtn').setAttribute('aria-expanded','false')}));
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('show'))}
-renderFaq();
+setLang(lang);
 </script>
 </body></html>
