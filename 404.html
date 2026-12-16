@@ -13,4 +13,32 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 [data-lang=en]{display:none}body[data-language=en] [data-lang=ar]{display:none}body[data-language=en] [data-lang=en]{display:initial}
 @media(max-width:600px){.bar{min-height:62px}.tools button{padding:7px 9px;font-size:.85rem}main{padding-top:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style></head><body data-language="ar"><main class="wrap"><section class="hero" style="margin-top:12vh;text-align:center"><p class="eyebrow">404 • MUZORA</p><h1>الصفحة غير موجودة</h1><p>عذراً، لم نتمكن من العثور على الصفحة التي تبحث عنها.</p><a href="index.html">العودة إلى الرئيسية</a><hr><h1>Page not found</h1><p>The page you requested could not be found.</p><a href="index.html">Back to home</a></section></main></body></html>
+</style></head><body data-language="ar"><main class="wrap"><section class="hero" style="margin-top:12vh;text-align:center"><p class="eyebrow">404 • MUZORA</p><h1><span data-lang="ar">الصفحة غير موجودة</span><span data-lang="en">Page not found</span></h1><p><span data-lang="ar">عذراً، لم نتمكن من العثور على الصفحة التي تبحث عنها.</span><span data-lang="en">Sorry, we couldn't find the page you requested.</span></p><a href="index.html"><span data-lang="ar">العودة إلى الرئيسية</span><span data-lang="en">Back to home</span></a><div class="tools" style="justify-content:center;margin-top:24px"><button id="lang" type="button" aria-label="Change language">English</button><button id="theme" type="button">الوضع الفاتح</button></div></section></main><script>
+(()=> {
+ const body=document.body, root=document.documentElement;
+ const langButton=document.getElementById('lang'), themeButton=document.getElementById('theme');
+ let language='ar', savedTheme=null;
+ try { language=localStorage.getItem('muzora-language')==='en'?'en':'ar'; savedTheme=localStorage.getItem('muzora-theme'); } catch (_) {}
+ const applyLanguage=value=>{
+   language=value; body.dataset.language=value; root.lang=value; root.dir=value==='ar'?'rtl':'ltr';
+   if(langButton) langButton.textContent=value==='ar'?'English':'العربية';
+ };
+ const applyTheme=value=>{
+   root.classList.toggle('light',value==='light');
+   if(themeButton) themeButton.textContent=value==='light'?(language==='ar'?'الوضع الداكن':'Dark mode'):(language==='ar'?'الوضع الفاتح':'Light mode');
+   const meta=document.querySelector('meta[name="theme-color"]');
+   if(meta) meta.content=value==='light'?'#f7f8fc':'#0b0d12';
+ };
+ applyLanguage(language);
+ applyTheme(savedTheme==='light'?'light':'dark');
+ langButton?.addEventListener('click',()=>{
+   const next=language==='ar'?'en':'ar'; applyLanguage(next);
+   try { localStorage.setItem('muzora-language',next); } catch (_) {}
+   applyTheme(root.classList.contains('light')?'light':'dark');
+ });
+ themeButton?.addEventListener('click',()=>{
+   const next=root.classList.contains('light')?'dark':'light'; applyTheme(next);
+   try { localStorage.setItem('muzora-theme',next); } catch (_) {}
+ });
+})();
+</script></body></html>
