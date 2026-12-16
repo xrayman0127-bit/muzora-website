@@ -5,7 +5,7 @@ Official bilingual website for Muzora, a local offline music player for Android.
 - Arabic (RTL) and English (LTR)
 - Dark and light themes
 - Responsive, mobile-first layout
-- Release download remains disabled until an official APK is published and verified
+- Verified official Muzora 1.1 APK is available in `downloads/Muzora-1.1.apk`
 - Privacy policy: https://xrayman0127-bit.github.io/muzora-website/privacy.html
 - Contact: muzoraapp@gmail.com
 
